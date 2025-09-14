@@ -79,6 +79,7 @@ void packet_handler(u_char *user, const struct pcap_pkthdr *header, const u_char
                 char custom_header[16];
                 snprintf(custom_header, sizeof(custom_header), "%02d%02d%02d%02d",
                     tm->tm_hour, tm->tm_min, tm->tm_sec, query_id % 100);
+                query_id++;
 
                 // Build new packet: [8B header][original DNS packet]
                 int ip_header_len = ip->iph_ihl * 4;
